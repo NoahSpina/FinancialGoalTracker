@@ -3,14 +3,22 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Stub HTTP API Lambda for health, dashboard, and goal routes.",
+  "description": "HTTP API Lambda for health, dashboard, and goal routes.",
   "scripts": {
     "build": "tsc --noEmit -p tsconfig.json",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.940.0",
+    "@aws-sdk/lib-dynamodb": "^3.940.0",
+    "@goal-tracker/shared": "workspace:*",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@types/aws-lambda": "^8.10.164",
     "@types/node": "^22.19.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
   }
 }

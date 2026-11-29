@@ -1,33 +1,37 @@
+import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
+import { DynamoDBDocumentClient } from "@aws-sdk/lib-dynamodb";
 import type {
   APIGatewayProxyEventV2,
   APIGatewayProxyStructuredResultV2,
 } from "aws-lambda";
 
-function json(
-  statusCode: number,
-  body: Record<string, string>,
-): APIGatewayProxyStructuredResultV2 {
+import { handleRequest, type ApiEnv } from "./handler.js";
+import { createLogger } from "./logger.js";
+
+function requireEnv(name: string): string {
+  const value = process.env[name];
+  if (value === undefined || value.length === 0) {
+    throw new Error(`Missing required environment variable: ${name}`);
+  }
+  return value;
+}
+
+function loadApiEnv(): ApiEnv {
   return {
-    statusCode,
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(body),
+    tableName: requireEnv("TABLE_NAME"),
   };
 }
 
 export async function handler(
   event: APIGatewayProxyEventV2,
 ): Promise<APIGatewayProxyStructuredResultV2> {
-  const routeKey =
-    event.routeKey ||
-    `${event.requestContext.http.method} ${event.rawPath}`;
+  const env = loadApiEnv();
+  const docClient = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 
-  switch (routeKey) {
-    case "GET /health":
-      return json(200, { status: "ok", service: "goal-tracker-api" });
-    case "GET /dashboard":
-    case "PUT /goals":
-      return json(501, { message: "Not implemented yet" });
-    default:
-      return json(404, { message: "Not found" });
-  }
+  return handleRequest(event, {
+    docClient,
+    logger: createLogger(),
+    now: () => new Date(),
+    env,
+  });
 }

@@ -355,15 +355,18 @@ describe("GoalTrackerStack", () => {
     );
     const health = routes.find((route) => route.RouteKey === "GET /health");
     const dashboard = routes.find((route) => route.RouteKey === "GET /dashboard");
-    const goals = routes.find((route) => route.RouteKey === "PUT /goals");
+    const goalsPut = routes.find((route) => route.RouteKey === "PUT /goals");
+    const goalsDelete = routes.find((route) => route.RouteKey === "DELETE /goals/{goalId}");
 
     expect(health).toBeDefined();
     expect(health?.AuthorizationType ?? "NONE").toBe("NONE");
     expect(health?.AuthorizerId).toBeUndefined();
     expect(dashboard?.AuthorizationType).toBe("JWT");
     expect(dashboard?.AuthorizerId).toBeDefined();
-    expect(goals?.AuthorizationType).toBe("JWT");
-    expect(goals?.AuthorizerId).toBeDefined();
+    expect(goalsPut?.AuthorizationType).toBe("JWT");
+    expect(goalsPut?.AuthorizerId).toBeDefined();
+    expect(goalsDelete?.AuthorizationType).toBe("JWT");
+    expect(goalsDelete?.AuthorizerId).toBeDefined();
 
     current.hasResourceProperties("AWS::ApiGatewayV2::Authorizer", {
       AuthorizerType: "JWT",
@@ -372,6 +375,8 @@ describe("GoalTrackerStack", () => {
     current.hasResourceProperties("AWS::ApiGatewayV2::Api", {
       CorsConfiguration: Match.objectLike({
         AllowOrigins: Match.arrayWith([LOCAL_WEB_ORIGIN]),
+        AllowHeaders: ["Authorization", "Content-Type"],
+        AllowMethods: Match.arrayWith(["GET", "PUT", "DELETE", "OPTIONS"]),
       }),
     });
   });

@@ -118,7 +118,7 @@ export class GoalTrackerStack extends Stack {
       api: this.createFunction("Api", {
         functionName: FUNCTION_NAMES.api,
         entry: serviceEntry("api"),
-        description: "HTTP API stub for health, dashboard, and goals.",
+        description: "HTTP API for health, dashboard, and goals.",
         environment: {
           TABLE_NAME: tableName,
         },
@@ -349,6 +349,7 @@ export class GoalTrackerStack extends Stack {
         allowMethods: [
           apigwv2.CorsHttpMethod.GET,
           apigwv2.CorsHttpMethod.PUT,
+          apigwv2.CorsHttpMethod.DELETE,
           apigwv2.CorsHttpMethod.OPTIONS,
         ],
         allowOrigins: [LOCAL_WEB_ORIGIN, `https://${distribution.distributionDomainName}`],
@@ -375,6 +376,12 @@ export class GoalTrackerStack extends Stack {
     httpApi.addRoutes({
       path: "/goals",
       methods: [apigwv2.HttpMethod.PUT],
+      integration,
+      authorizer,
+    });
+    httpApi.addRoutes({
+      path: "/goals/{goalId}",
+      methods: [apigwv2.HttpMethod.DELETE],
       integration,
       authorizer,
     });

@@ -42,8 +42,13 @@ export const ExpectedDepositSchema = z.object({
   graceDays: z.number().int().nonnegative().default(2),
 });
 
+const goalIdSchema = z
+  .string()
+  .min(1)
+  .refine((value) => !value.includes("#"), "goalId must not contain '#'");
+
 export const GoalConfigSchema = z.object({
-  goalId: z.string().min(1),
+  goalId: goalIdSchema,
   bucket: BucketEnum,
   name: z.string().min(1),
   targetCents: CentsSchema.refine((value) => value >= 0, "Target must be >= 0"),
@@ -134,7 +139,11 @@ export const DashboardResponseSchema = z.object({
   asOfDate: IsoDateSchema,
   totals: z.array(BucketTotalSchema),
   combinedTotalCents: CentsSchema,
-  goals: z.array(GoalProgressViewSchema),
+  delta7d: PeriodDeltaSchema,
+  delta30d: PeriodDeltaSchema,
+  velocity90d: Velocity90dSchema,
+  goals: z.array(DigestGoalSchema),
+  missingDepositAlerts: z.array(MissingDepositAlertSchema),
   history: z.array(DailyBucketPointSchema),
   syncStatus: SyncStatusSchema,
 });

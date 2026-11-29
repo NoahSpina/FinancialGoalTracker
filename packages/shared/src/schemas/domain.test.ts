@@ -83,6 +83,7 @@ describe("domain enums and config", () => {
     expect(GoalConfigSchema.parse({ ...goal, notes: "Down payment" }).notes).toBe("Down payment");
     expect(GoalConfigSchema.safeParse({ ...goal, targetCents: -1 }).success).toBe(false);
     expect(GoalConfigSchema.safeParse({ ...goal, targetDate: "2028-13-01" }).success).toBe(false);
+    expect(GoalConfigSchema.safeParse({ ...goal, goalId: "house#bad" }).success).toBe(false);
   });
 });
 
@@ -155,6 +156,9 @@ describe("view models", () => {
       asOfDate: "2026-11-28",
       totals: digest.combinedBucketTotals,
       combinedTotalCents: digest.combinedTotalCents,
+      delta7d: digest.delta7d,
+      delta30d: digest.delta30d,
+      velocity90d: digest.velocity90d,
       goals: [
         {
           goalId: "travel-2027",
@@ -169,8 +173,18 @@ describe("view models", () => {
           projectedCompletionDate: "2026-11-28",
           daysRemaining: 0,
           projectionStatus: "complete",
+          delta7d: { deltaCents: 5_000, deltaPercent: 1.25 },
+          delta30d: { deltaCents: 20_000, deltaPercent: 5.3 },
+          velocity90d: {
+            windowDays: 90,
+            elapsedDays: 90,
+            netCents: 80_000,
+            averageDailyCents: 888.89,
+            monthlyCents: 888.89 * 30.4375,
+          },
         },
       ],
+      missingDepositAlerts: digest.missingDepositAlerts,
       history: [
         {
           date: "2026-11-27",
