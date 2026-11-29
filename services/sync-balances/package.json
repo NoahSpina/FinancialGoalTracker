@@ -1,0 +1,7 @@
+{
+  "name": "@goal-tracker/sync-balances",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Placeholder for the SimpleFIN balance sync Lambda. Not implemented in Phase 1."
+}

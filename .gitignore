@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+out/
+.next/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+*.tfvars
+!*.tfvars.example
+
+# CDK
+cdk.out/
+.cdk.staging/
+
+# Local fixtures that may contain SimpleFIN access URLs or tokens
+fixtures/local/
+**/*.local.json
+**/*access-url*
+**/*simplefin-token*
+**/*.secret.json
+
+# Logs and OS
+*.log
+.DS_Store
+
+# Editors
+.idea/
+.vscode/

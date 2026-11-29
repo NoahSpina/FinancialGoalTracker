@@ -1,0 +1,21 @@
+---
+description: Always-free AWS defaults and least-privilege IAM
+globs: ["infra/**"]
+alwaysApply: false
+---
+
+# AWS infrastructure
+
+Stay on the always-free / minimal-cost path:
+
+- DynamoDB capacity is provisioned. Do not use on-demand billing.
+- Lambdas stay out of any VPC.
+- Secrets are SSM Parameter Store standard `SecureString` parameters. Do not use Secrets Manager.
+- SES stays in the sandbox. Recipients are verified partner addresses only.
+- Each Lambda gets its own IAM policy with only the table actions, parameter ARNs, and `ses:SendEmail` permission that function uses.
+
+```hcl
+billing_mode   = "PROVISIONED"
+read_capacity  = 5
+write_capacity = 5
+```

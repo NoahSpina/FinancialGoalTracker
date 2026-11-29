@@ -1,0 +1,19 @@
+---
+description: Integer cents, New York dates, and shared-module boundaries
+alwaysApply: true
+---
+
+# Global
+
+- Store and calculate every monetary amount as integer cents (`number`). Never do math on floating-point dollars.
+- Store business dates as `YYYY-MM-DD` strings normalized to `America/New_York`. Do not persist instants or UTC calendar dates as business dates.
+- Shared types, Zod schemas, DynamoDB key builders, and financial math live in `packages/shared` only. Services and web import them; they do not copy them.
+- After a code change, run `pnpm typecheck` and `pnpm test`.
+
+```ts
+import { parseDollarsToCents } from "@goal-tracker/shared";
+
+const balanceCents = parseDollarsToCents("19.99"); // 1999
+
+// Wrong: Math.round(19.99 * 100) can drift (19.99 * 100 === 1998.9999999999998).
+```

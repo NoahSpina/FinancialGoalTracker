@@ -1,0 +1,7 @@
+{
+  "name": "@goal-tracker/weekly-digest",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Placeholder for the weekly digest Lambda. Not implemented in Phase 1."
+}

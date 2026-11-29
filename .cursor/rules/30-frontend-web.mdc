@@ -1,0 +1,17 @@
+---
+description: Static Next.js app consuming shared API contracts
+globs: ["apps/web/**"]
+alwaysApply: false
+---
+
+# Web app
+
+- Use the Next.js App Router with TypeScript and Tailwind CSS.
+- Configure Next for a static export (`output: 'export'`) served from S3 and CloudFront. Do not add a Node server runtime.
+- Import API request and response types from `packages/shared` (`DashboardResponseSchema` and related schemas). Do not redeclare those contracts in the app.
+
+```ts
+import { DashboardResponseSchema } from "@goal-tracker/shared";
+
+const dashboard = DashboardResponseSchema.parse(await response.json());
+```

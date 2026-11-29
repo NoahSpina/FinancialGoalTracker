@@ -1,0 +1,17 @@
+---
+description: Lambda SDK, Zod validation, and credential-safe logging
+globs: ["services/**"]
+alwaysApply: false
+---
+
+# Backend Lambdas
+
+- Call AWS through modular SDK v3 clients only: `@aws-sdk/client-dynamodb`, `@aws-sdk/lib-dynamodb`, `@aws-sdk/client-ssm`, and `@aws-sdk/client-ses`.
+- Validate SimpleFIN JSON, API Gateway payloads, and DynamoDB reads with Zod schemas from `packages/shared` before use.
+- Log one structured JSON object per event. Never log SimpleFIN access URLs, claim tokens, Basic-auth credentials, or raw SSM values.
+
+```ts
+logger.info({ event: "sync.complete", accountId, balanceCents });
+
+// Wrong: logger.info({ accessUrl, token });
+```

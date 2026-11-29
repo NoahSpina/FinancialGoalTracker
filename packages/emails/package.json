@@ -1,0 +1,7 @@
+{
+  "name": "@goal-tracker/emails",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Placeholder for React Email templates. Not implemented in Phase 1."
+}

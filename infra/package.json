@@ -1,0 +1,7 @@
+{
+  "name": "@goal-tracker/infra",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Placeholder for AWS infrastructure. Not implemented in Phase 1."
+}
