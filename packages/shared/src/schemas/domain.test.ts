@@ -119,6 +119,13 @@ describe("view models", () => {
         projectionStatus: "on_track",
         delta7d: { deltaCents: 40_000, deltaPercent: 1.6 },
         delta30d: { deltaCents: 150_000, deltaPercent: 6.4 },
+        velocity90d: {
+          windowDays: 90,
+          elapsedDays: 90,
+          netCents: 200_000,
+          averageDailyCents: 2222.22,
+          monthlyCents: 2222.22 * 30.4375,
+        },
       },
     ],
     missingDepositAlerts: [

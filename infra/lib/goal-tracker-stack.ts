@@ -60,6 +60,10 @@ export class GoalTrackerStack extends Stack {
     this.grantPermissions(table, functions, identities);
     this.createSchedules(functions, config.enableSchedules);
     const frontend = this.createFrontend();
+    functions.weeklyDigest.addEnvironment(
+      "DASHBOARD_URL",
+      `https://${frontend.distribution.distributionDomainName}`,
+    );
     const httpApi = this.createHttpApi(functions.api, frontend.distribution);
     this.createOutputs(table, httpApi, frontend);
   }
@@ -101,7 +105,9 @@ export class GoalTrackerStack extends Stack {
       weeklyDigest: this.createFunction("WeeklyDigest", {
         functionName: FUNCTION_NAMES.weeklyDigest,
         entry: serviceEntry("weekly-digest"),
-        description: "Weekly digest email stub.",
+        description: "Weekly digest email with goal progress and deposit alerts.",
+        timeout: Duration.seconds(30),
+        memorySize: 256,
         environment: {
           TABLE_NAME: tableName,
           SES_FROM_EMAIL: config.sesFromEmail,
@@ -128,6 +134,7 @@ export class GoalTrackerStack extends Stack {
       readonly description: string;
       readonly environment: Record<string, string>;
       readonly timeout?: Duration;
+      readonly memorySize?: number;
     },
   ): NodejsFunction {
     const logGroup = new logs.LogGroup(this, `${id}LogGroup`, {
@@ -143,7 +150,7 @@ export class GoalTrackerStack extends Stack {
       handler: "handler",
       runtime: lambda.Runtime.NODEJS_22_X,
       architecture: lambda.Architecture.ARM_64,
-      memorySize: 128,
+      memorySize: props.memorySize ?? 128,
       timeout: props.timeout ?? Duration.seconds(10),
       logGroup,
       environment: props.environment,

@@ -408,8 +408,27 @@ describe("GoalTrackerStack", () => {
     const source = bundledSource(outdir);
     expect(source).toContain("sync.complete");
     expect(source).toContain("BALANCE_SNAPSHOT");
-    expect(source).toContain("weekly_digest_stub");
+    expect(source).toContain("digest.sent");
     expect(source).toContain("goal-tracker-api");
+  });
+
+  it("configures weekly-digest memory, timeout, and digest environment", () => {
+    const current = stackTemplate();
+    current.hasResourceProperties("AWS::Lambda::Function", {
+      FunctionName: FUNCTION_NAMES.weeklyDigest,
+      MemorySize: 256,
+      Timeout: 30,
+      Environment: {
+        Variables: Match.objectLike({
+          SES_FROM_EMAIL: baseConfig.sesFromEmail,
+          PARTNER_A_EMAIL: baseConfig.partnerAEmail,
+          PARTNER_B_EMAIL: baseConfig.partnerBEmail,
+          DASHBOARD_URL: Match.objectLike({
+            "Fn::Join": Match.anyValue(),
+          }),
+        }),
+      },
+    });
   });
 
   it("exports the operator outputs", () => {

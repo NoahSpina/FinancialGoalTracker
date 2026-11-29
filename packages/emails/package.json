@@ -3,5 +3,31 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Placeholder for React Email templates. Not implemented in Phase 1."
+  "description": "React Email templates for the weekly digest.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "dev": "email dev --dir emails"
+  },
+  "dependencies": {
+    "@goal-tracker/shared": "workspace:*",
+    "@react-email/components": "^0.0.31",
+    "@react-email/render": "^1.0.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react-email": "^3.0.4",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
 }

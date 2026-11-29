@@ -87,6 +87,7 @@ export const GoalProgressViewSchema = z.object({
 export const DigestGoalSchema = GoalProgressViewSchema.extend({
   delta7d: PeriodDeltaSchema,
   delta30d: PeriodDeltaSchema,
+  velocity90d: Velocity90dSchema,
 });
 
 export const MissingDepositAlertSchema = z.object({

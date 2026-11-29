@@ -3,13 +3,22 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Stub Lambda for the Sunday evening digest email.",
+  "description": "Sunday weekly digest email Lambda.",
   "scripts": {
     "build": "tsc --noEmit -p tsconfig.json",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.940.0",
+    "@aws-sdk/client-ses": "^3.940.0",
+    "@aws-sdk/lib-dynamodb": "^3.940.0",
+    "@goal-tracker/emails": "workspace:*",
+    "@goal-tracker/shared": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22.19.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
   }
 }
