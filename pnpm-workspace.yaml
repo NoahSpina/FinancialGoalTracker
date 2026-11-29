@@ -3,3 +3,6 @@ packages:
   - "services/*"
   - "apps/*"
   - "infra"
+
+onlyBuiltDependencies:
+  - esbuild

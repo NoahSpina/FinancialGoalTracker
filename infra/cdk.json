@@ -1,0 +1,21 @@
+{
+  "app": "node --import tsx bin/app.ts",
+  "output": "cdk.out",
+  "watch": {
+    "include": ["bin/**/*.ts", "lib/**/*.ts"],
+    "exclude": [
+      "README.md",
+      "cdk*.json",
+      "**/*.d.ts",
+      "**/*.js",
+      "tsconfig.json",
+      "package*.json",
+      "node_modules",
+      "test",
+      "cdk.out"
+    ]
+  },
+  "context": {
+    "@aws-cdk/core:checkSecretUsage": true
+  }
+}

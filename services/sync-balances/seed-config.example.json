@@ -1,0 +1,43 @@
+{
+  "accounts": [
+    {
+      "accountId": "act-house-a",
+      "owner": "partner_a",
+      "bucket": "house",
+      "displayName": "Partner A House Savings",
+      "active": true
+    },
+    {
+      "accountId": "act-travel-b",
+      "owner": "partner_b",
+      "bucket": "travel",
+      "displayName": "Partner B Travel Fund",
+      "active": true
+    },
+    {
+      "accountId": "act-joint-checking",
+      "owner": "joint",
+      "bucket": "checking",
+      "displayName": "Joint Checking",
+      "active": true
+    }
+  ],
+  "goals": [
+    {
+      "goalId": "house-2028",
+      "bucket": "house",
+      "name": "House down payment",
+      "targetCents": 8000000,
+      "targetDate": "2028-06-01",
+      "notes": "Example goal"
+    }
+  ],
+  "deposits": [
+    {
+      "accountId": "act-joint-checking",
+      "expectedAmountCents": 250000,
+      "cadence": "biweekly",
+      "nextExpectedDate": "2026-12-04"
+    }
+  ]
+}

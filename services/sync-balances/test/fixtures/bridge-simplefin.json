@@ -1,0 +1,28 @@
+{
+  "errlist": [
+    {
+      "code": "act.delayed",
+      "msg": "Balance may be delayed",
+      "account_id": "act-travel-b"
+    }
+  ],
+  "connections": [
+    {
+      "conn_id": "conn-travel-b",
+      "name": "Travel Connection",
+      "org_id": "INST-1",
+      "org_name": "Bridge Bank",
+      "sfin_url": "https://sfin.example.invalid"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "act-travel-b",
+      "conn_id": "conn-travel-b",
+      "name": "Travel Fund",
+      "currency": "USD",
+      "balance": "-150.25",
+      "balance-date": 978366153
+    }
+  ]
+}

@@ -9,7 +9,7 @@
   },
   "scripts": {
     "typecheck": "pnpm -r --if-present typecheck",
-    "test": "vitest run",
+    "test": "vitest run && pnpm --filter @goal-tracker/infra test",
     "test:watch": "vitest",
     "build": "pnpm -r --if-present build"
   },
